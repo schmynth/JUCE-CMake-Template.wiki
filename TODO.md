@@ -8,3 +8,5 @@
                 JUCE_USE_CURL=0
                 JUCE_VST3_CAN_REPLACE_VST2=0
         )
+
+- [ ] incorporate testing as suggested by wolf sound tutorial
