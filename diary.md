@@ -21,7 +21,9 @@ Run the following in project root dir:
 
 Replace ${DOWNLOAD_LOCATION} with ${LIB_DIR}, otherwise you get "unknown cmake command CPMAddPackage" error.
 
-## install JUCE
+## install package 
+
+### JUCE
 
 add the following to top level CMakeLists.txt:
 
@@ -31,6 +33,16 @@ add the following to top level CMakeLists.txt:
         GIT_TAG 8.0.6
         VERSION 8.0.6    
         SOURCE_DIR ${LIB_DIR}/juce
+    )
+
+### RTNeural
+
+
+    CPMAddPackage(
+        NAME RTNeural
+        GITHUB_REPOSITORY jatinchowdhury18/RTNeural
+        GIT_TAG main
+        SOURCE_DIR ${LIB_DIR}/RTNeural
     )
 
 # configure
@@ -65,8 +77,11 @@ To add juce modules, do not use `juce_add_module()`. Instead, add the module (ju
         PRIVATE
             juce::juce_audio_utils
             juce::juce_dsp
+            RTNeural
         PUBLIC
             juce::juce_recommended_config_flags
             juce::juce_recommended_lto_flags
             juce::juce_recommended_warning_flags
     )
+
+RTNeural can also be added here. For this RTNeural submodule needs to be installed by CPM into libs/
