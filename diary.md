@@ -23,7 +23,7 @@ Replace ${DOWNLOAD_LOCATION} with ${LIB_DIR}, otherwise you get "unknown cmake c
 
 ## install package 
 
-### JUCE
+### Example 1 - JUCE
 
 add the following to top level CMakeLists.txt:
 
@@ -35,7 +35,9 @@ add the following to top level CMakeLists.txt:
         SOURCE_DIR ${LIB_DIR}/juce
     )
 
-### RTNeural
+If the GitHub repo has not tag or version, see example 2 below:
+
+### Example 2 - RTNeural
 
 
     CPMAddPackage(
@@ -84,4 +86,8 @@ To add juce modules, do not use `juce_add_module()`. Instead, add the module (ju
             juce::juce_recommended_warning_flags
     )
 
-RTNeural can also be added here. For this RTNeural submodule needs to be installed by CPM into libs/
+RTNeural can also be added here (see Example 2). For this RTNeural submodule needs to be installed by CPM into libs/
+
+# Troubleshooting
+
+If something does not work as expected and you are using git, committing changes can solve issues.
