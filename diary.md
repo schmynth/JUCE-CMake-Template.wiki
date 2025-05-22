@@ -88,6 +88,13 @@ To add juce modules, do not use `juce_add_module()`. Instead, add the module (ju
 
 RTNeural can also be added here (see Example 2). For this RTNeural submodule needs to be installed by CPM into libs/
 
+# General CMake Tipps
+
+## add_subdirectory()
+
+the `add_subdirectory(dir)` function adds a directory to the build infrastructure. It is used to guide the top level `CMakeLists.txt` to the next one.
+The referenced subdirectory `dir` has to contain a `CMakeLists.txt` for the function to work. That means, that the `CMakeLists.txt` files are a hierarchical tree. `#include` directives can then be omitted in `.h` and `.cpp` files, which makes it easier to build the project.
+
 # Troubleshooting
 
 If something does not work as expected and you are using git, committing changes can solve issues.
