@@ -97,4 +97,11 @@ The referenced subdirectory `dir` has to contain a `CMakeLists.txt` for the func
 
 # Troubleshooting
 
+## General
+
 If something does not work as expected and you are using git, committing changes can solve issues.
+
+## Audio Plugin Host
+
+Plugin Host does not use the desired plugin and instead loads up another one when using `.filtergraph` file:\
+Make sure you entered the correct `PLUGIN_MANUFACTURER_CODE` and `PLUGIN_CODE`. If both of these are shared between two or more plugins, the uuid of those will be identical, which leads to Plugin Host to load any of them.
